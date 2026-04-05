@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<!-- File: index.html -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roadside Testing Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="home/css/home.css" />
+  </head>
+  <body>
+    <main class="home-shell">
+      <section class="home-hero glass-surface" aria-labelledby="home-title">
+        <p class="home-eyebrow">Australia Road Safety</p>
+        <h1 id="home-title" class="home-title">
+          ROADSIDE DRUG & BREATH TESTING
+          ANALYTICS
+        </h1>
+        <p class="home-copy">
+          Explore a master analytics dashboard for drug and breath testing trends,
+          jurisdiction patterns, demographic breakdowns, and detection detail across
+          Australia.
+        </p>
+        <div class="home-actions">
+          <a class="home-primary-link" href="dashboard.html">
+            Open Master Dashboard
+          </a>
+          <a
+            class="home-secondary-link"
+            href="#audience-dashboards"
+            data-home-audience-scroll
+          >
+            Explore Audience Views
+          </a>
+        </div>
+        <div class="home-hero-visual">
+          <img
+            src="css/pic1.png"
+            alt="Illustration picture"
+          />
+        </div>
+      </section>
+
+      <section class="home-analytics-block" aria-label="Homepage analytics preview">
+        <article class="home-chart-card glass-surface">
+          <div class="home-chart-card-header">
+            <div>
+              <p class="home-eyebrow">National Trend Preview</p>
+              <h2 class="home-section-title">Roadside Tests and Positive Rates</h2>
+            </div>
+          </div>
+          <div id="home-hero-combo-chart" class="home-hero-chart"></div>
+        </article>
+
+        <aside class="home-info-card glass-surface">
+          <p class="home-eyebrow">Overview</p>
+          <h2 class="home-section-title home-info-title">What this dashboard shows</h2>
+
+          <p class="home-section-copy">
+    This dashboard provides an interactive overview of roadside drug and alcohol testing across Australia. 
+    It enables users to explore how testing activity, positive cases, and trends have changed over time, 
+    across jurisdictions, and between different test types.
+          </p>
+
+          <h2 class="home-section-copy">
+    <strong>The dashboard focuses on two key areas:</strong>
+          </h2>
+
+          <ul class="home-list">
+            <li><strong>Drug testing</strong></li>
+            <li><strong>Breath (alcohol) testing</strong></li>
+          </ul>
+
+          <p class="home-section-copy">
+    Users can switch between these categories to compare patterns and better understand differences in detection trends.
+    By combining multiple visualisations, the dashboard supports both high-level analysis and detailed exploration,
+    including breakdowns by age group, location, and detection method.
+          </p>
+        </aside>
+
+<article class="home-note-card glass-surface">
+  <p class="home-eyebrow">Data Dictionary &amp; Caveats</p>
+  <h2 class="home-section-title home-info-title">Dataset Scope &amp; Limitations</h2>
+  
+  <div class="home-section-copy">
+    <p>
+      This data is sourced from state and territory police agencies and is subject to revision. Users should note several key constraints:
+    </p>
+    
+    <ul class="home-list">
+      <li>
+        <strong>Availability:</strong> Not all jurisdictions make their enforcement data publicly available, which can prevent a complete national picture.
+      </li>
+      <li>
+        <strong>Data Proxies:</strong> Where exact counts for breath or drug tests were missing (e.g., NSW, SA, and WA in 2023), a proxy was created by summing available fines and charges.
+      </li>
+      <li>
+        <strong>Historical Gaps:</strong> Significant data quality issues have resulted in missing periods, such as Tasmanian breath test data from 2020–2022 and Northern Territory drug test data prior to 2021.
+      </li>
+      <li>
+        <strong>Collection Shifts:</strong> Breath testing volumes in 2020–2021 were significantly impacted by the suspension of random testing policies during the COVID-19 pandemic, particularly in Western Australia.
+      </li>
+    </ul>
+
+    <h3>
+      Note: Since 2023, the data structure has expanded to include monthly granularity, age groups, remoteness areas, and specific drug types.
+    </h3>
+  </div>
+</article>
+
+        <article class="home-faq-card glass-surface">
+          <p class="home-eyebrow">Frequently Asked Questions</p>
+          <p class="home-section-copy home-faq-copy">
+            Browse the key questions below, then open the linked dashboard view for the most relevant chart.
+          </p>
+          <div class="home-faq-scroll">
+            <ul class="home-faq-list">
+              <li>
+                <a
+                  class="home-faq-link faq-card--breath"
+                  href="dashboard.html?testType=breath&yearMode=range&startYear=2023&endYear=2024&trendMetric=tests&focus=trend-chart&expand=1#trend-chart"
+                >
+                  <span class="home-faq-question">
+                    Is breath testing rising or falling?
+                  </span>
+                  <span class="home-faq-meta home-faq-meta-breath">BREATH TEST • TESTING TREND</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="home-faq-link faq-card--breath"
+                  href="dashboard.html?testType=breath&focus=rate-bar&expand=1#rate-bar"
+                >
+                  <span class="home-faq-question">
+                    Who has the highest breath test rate?
+                  </span>
+                  <span class="home-faq-meta home-faq-meta-breath">BREATH TEST • POSITIVE CASES PER 10,000 RESIDENTS</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="home-faq-link faq-card--breath"
+                  href="dashboard.html?testType=breath&detailYear=2024&focus=location-donut,heatmap&expand=1#location-donut"
+                >
+                  <span class="home-faq-question">
+                    Where are alcohol-related fines most concentrated?
+                  </span>
+                  <span class="home-faq-meta home-faq-meta-breath">BREATH TEST • POSITIVE TEST BREAKDOWN</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="home-faq-link faq-card--drug"
+                  href="dashboard.html?testType=drug&focus=method-area&expand=1#method-area"
+                >
+                  <span class="home-faq-question">
+                    How have drug detection methods changed?
+                  </span>
+                  <span class="home-faq-meta home-faq-meta-drug">DRUG TEST • DETECTION METHOD SHIFT</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="home-faq-link faq-card--drug"
+                  href="dashboard.html?testType=drug&yearMode=exact&exactYear=2024&focus=geo-map,rate-bar&expand=1#geo-map"
+                >
+                  <span class="home-faq-question">
+                    Do more drug tests mean more positive cases?
+                  </span>
+                  <span class="home-faq-meta home-faq-meta-drug">DRUG TEST • JURISDICTION MAP + RATE COMPARISON</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="home-faq-link faq-card--drug"
+                  href="dashboard.html?testType=drug&detailYear=2024&focus=age-donut,heatmap&expand=1#age-donut"
+                >
+                  <span class="home-faq-question">
+                    Which age group dominates drug testing?
+                  </span>
+                  <span class="home-faq-meta home-faq-meta-drug">DRUG TEST • AGE MIX</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="home-faq-link faq-card--drug"
+                  href="dashboard.html?testType=drug&yearMode=exact&exactYear=2024&lineMetric=rate&focus=geo-map,jurisdiction-lines&expand=1#geo-map"
+                >
+                  <span class="home-faq-question">
+                    Where are drug outcomes most concentrated?
+                  </span>
+                  <span class="home-faq-meta home-faq-meta-drug">DRUG TEST • JURISDICTION MAP + JURISDICTION PERFORMANCE</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <section
+        id="audience-dashboards"
+        class="home-section glass-surface"
+        aria-labelledby="audience-title"
+      >
+        <p class="home-eyebrow">Future Dashboard Suite</p>
+        <h2 id="audience-title" class="home-section-title">
+          Built to support four audience-specific dashboards
+        </h2>
+        <p class="home-section-copy">
+          This homepage acts as the entry point for the project. The master dashboard
+          remains a separate page, while future audience views can branch from the same
+          analytical foundation.
+        </p>
+
+        <div class="audience-grid">
+          <a class="audience-card" href="audience-dashboards/citizens/index.html">
+            <p class="audience-eyebrow">Citizens</p>
+            <h3>Public Summary</h3>
+            <p class="audience-copy">
+              A clear safety overview focused on readable trends and local context.
+            </p>
+          </a>
+
+          <a class="audience-card" href="audience-dashboards/policymakers/index.html">
+            <p class="audience-eyebrow">Policymakers</p>
+            <h3>Policy Signals</h3>
+            <p class="audience-copy">
+              Jurisdiction comparisons and intervention-focused indicators for planning.
+            </p>
+          </a>
+
+          <a class="audience-card" href="audience-dashboards/researchers/index.html">
+            <p class="audience-eyebrow">Researchers</p>
+            <h3>Analytical Detail</h3>
+            <p class="audience-copy">
+              Deeper demographic and temporal breakdowns for exploratory investigation.
+            </p>
+          </a>
+
+          <a class="audience-card" href="audience-dashboards/media/index.html">
+            <p class="audience-eyebrow">Media</p>
+            <h3>Story Angles</h3>
+            <p class="audience-copy">
+              Fast access to headline-ready shifts, hotspots, and detection changes.
+            </p>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <div id="home-chart-tooltip" class="home-chart-tooltip" hidden></div>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script type="module" src="home/js/home.js"></script>
+  </body>
+</html>

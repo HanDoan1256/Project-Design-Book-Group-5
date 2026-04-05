@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<!-- File: dashboard.html -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Road Safety Testing Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="master-dashboard/css/dashboard.css" />
+  </head>
+  <body>
+    <main class="dashboard-shell">
+      <header class="topbar glass-card">
+        <div class="topbar-copy">
+          <a class="dashboard-home-link" href="index.html" aria-label="Back to home page">
+            <svg
+              class="dashboard-home-link-icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M10.4 5.2 4.2 11.4a.85.85 0 0 0 0 1.2l6.2 6.2 1.2-1.2-4.75-4.75H20v-1.7H6.85l4.75-4.75-1.2-1.2Z"
+                fill="currentColor"
+              />
+            </svg>
+            <span>Back to Home</span>
+          </a>
+          <p class="eyebrow">Australia Road Safety</p>
+          <h1>Drug Test - Random Breath Test Master Dashboard</h1>
+          <p class="subtitle">
+            A centralized analysis hub for roadside drug and breath testing across
+            jurisdictions, trends, demographics, and detection detail.
+          </p>
+        </div>
+        <div class="topbar-actions">
+          <div class="tab-group" id="test-type-tabs" aria-label="Test type"></div>
+        </div>
+      </header>
+      
+      <section class="filter-bar glass-card" aria-label="Dashboard filters">
+        <div class="filter-controls">
+          <div class="filter-group">
+            <p class="filter-label">Year Selection</p>
+            <div class="year-control-row">
+              <label class="select-field">
+                <span>Mode</span>
+                <select id="year-mode-select" aria-label="Year mode"></select>
+              </label>
+              <label class="select-field" id="exact-year-field">
+                <span>Exact year</span>
+                <select id="exact-year-select" aria-label="Exact year"></select>
+              </label>
+              <label class="select-field" id="start-year-field">
+                <span>Start year</span>
+                <select id="start-year-select" aria-label="Start year"></select>
+              </label>
+              <label class="select-field" id="end-year-field">
+                <span>End year</span>
+                <select id="end-year-select" aria-label="End year"></select>
+              </label>
+            </div>
+          </div>
+
+          <div class="filter-group filter-dropdown">
+            <p class="filter-label">Jurisdictions</p>
+            <button
+              id="jurisdiction-trigger"
+              class="select-dropdown-trigger"
+              type="button"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              All jurisdictions
+            </button>
+            <div id="jurisdiction-panel" class="dropdown-panel glass-card" hidden>
+              <div class="dropdown-actions">
+                <button
+                  id="select-all-jurisdictions"
+                  class="ghost-button dropdown-button"
+                  type="button"
+                >
+                  Select All
+                </button>
+                <button
+                  id="clear-jurisdictions"
+                  class="ghost-button dropdown-button"
+                  type="button"
+                >
+                  Clear All
+                </button>
+              </div>
+              <div id="jurisdiction-filters" class="dropdown-list"></div>
+            </div>
+          </div>
+
+          <div class="filter-group-actions">
+            <button id="reset-filters" class="ghost-button reset-button" type="button">
+              Reset Filters
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-meta">
+          <p id="filter-summary">Loading dashboard filters...</p>
+        </div>
+      </section>
+
+      <section class="dashboard-section" aria-labelledby="overview-section-title">
+        <header class="section-heading">
+          <div>
+            <p class="section-eyebrow">Section 01</p>
+            <h2 id="overview-section-title" class="section-title">Overall Overview</h2>
+          </div>
+        </header>
+
+        <div class="hero-grid">
+          <article class="chart-card chart-card-wide glass-card">
+            <div class="card-header">
+              <div>
+                <p class="card-kicker">Overview</p>
+                <h2>Testing Trend</h2>
+              </div>
+              <div class="card-actions">
+                <div
+                  class="mini-tabs"
+                  data-trend-metric-tabs="trend"
+                  aria-label="Trend bar metric"
+                ></div>
+              </div>
+            </div>
+            <div id="trend-chart" class="chart-wrap large-chart"></div>
+          </article>
+
+          <div class="side-stack">
+            <article class="chart-card compact-card glass-card">
+              <div class="card-header">
+                <div>
+                  <p class="card-kicker">Snapshot</p>
+                  <h2>Key Metrics</h2>
+                </div>
+              </div>
+              <div id="kpi-grid" class="kpi-grid"></div>
+            </article>
+
+            <article class="chart-card compact-card glass-card">
+              <div class="card-header">
+                <div>
+                  <p class="card-kicker">Insight</p>
+                  <h2>Selection Summary</h2>
+                </div>
+              </div>
+              <div id="insight-panel" class="insight-panel"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-section" aria-labelledby="geography-section-title">
+        <header class="section-heading">
+          <div>
+            <p class="section-eyebrow">Section 02</p>
+            <h2 id="geography-section-title" class="section-title">Geographic Patterns</h2>
+          </div>
+        </header>
+
+        <div class="secondary-grid">
+          <article class="chart-card map-card glass-card">
+            <div class="card-header">
+              <div>
+                <p class="card-kicker">Geography</p>
+                <h2>Jurisdiction Map</h2>
+              </div>
+              <div class="card-actions map-actions">
+                <span id="map-filter-label" class="filter-label">Loading map...</span>
+                <button
+                  id="clear-map-focus"
+                  class="ghost-button dropdown-button"
+                  type="button"
+                  hidden
+                >
+                  Clear Map Focus
+                </button>
+              </div>
+            </div>
+            <div id="geo-map" class="chart-wrap large-map"></div>
+          </article>
+
+          <div class="left-stack">
+            <article class="chart-card stack-card glass-card">
+              <div class="card-header">
+                <div>
+                  <p class="card-kicker">Comparison</p>
+                  <h2>Positive Cases</h2>
+                </div>
+              </div>
+              <div id="rate-bar" class="chart-wrap compact-chart"></div>
+            </article>
+
+            <article class="chart-card stack-card glass-card">
+              <div class="card-header">
+                <div>
+                  <p class="card-kicker">Trajectory</p>
+                  <h2>Jurisdiction Performance</h2>
+                </div>
+                <div class="card-actions">
+                  <div class="mini-tabs" data-line-metric-tabs="line" aria-label="Line metric"></div>
+                </div>
+              </div>
+              <div id="jurisdiction-lines" class="chart-wrap compact-chart"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-section" aria-labelledby="demographic-section-title">
+        <header class="section-heading">
+          <div>
+            <p class="section-eyebrow">Section 03</p>
+            <h2 id="demographic-section-title" class="section-title">Demographic Breakdown</h2>
+          </div>
+        </header>
+
+        <div class="detail-grid">
+          <article class="chart-card detail-card glass-card">
+            <div class="card-header">
+              <div>
+                <p class="card-kicker">Detail</p>
+                <h2>Positive Test Breakdown</h2>
+              </div>
+              <div class="card-actions">
+                <div class="mini-tabs" data-year-tabs="detail" aria-label="Detail year"></div>
+              </div>
+            </div>
+
+            <div class="detail-layout">
+              <div id="heatmap" class="detail-heatmap"></div>
+
+              <div class="side-charts">
+                <section class="mini-chart-panel">
+                  <h3>Age Mix</h3>
+                  <div id="age-donut" class="mini-chart"></div>
+                </section>
+
+                <section class="mini-chart-panel">
+                  <h3>Location Mix</h3>
+                  <div id="location-donut" class="mini-chart"></div>
+                </section>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="dashboard-section drug-only" aria-labelledby="drug-section-title">
+        <header class="section-heading">
+          <div>
+            <p class="section-eyebrow">Section 04</p>
+            <h2 id="drug-section-title" class="section-title">Drug &amp; Detection Detail</h2>
+          </div>
+        </header>
+
+        <div class="drug-grid">
+          <article class="chart-card glass-card">
+            <div class="card-header">
+              <div>
+                <p class="card-kicker">Drug Detail</p>
+                <h2>Drug Types Detected</h2>
+              </div>
+              <div class="card-actions">
+                <div class="mini-tabs" data-year-tabs="drugType" aria-label="Drug type year"></div>
+              </div>
+            </div>
+            <div id="treemap" class="chart-wrap compact-chart"></div>
+          </article>
+
+          <article class="chart-card glass-card">
+            <div class="card-header">
+              <div>
+                <p class="card-kicker">Drug Detail</p>
+                <h2>Detection Method Shift (2020-2024)</h2>
+              </div>
+            </div>
+            <div id="method-area" class="chart-wrap compact-chart"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div id="tooltip" class="tooltip" hidden></div>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script type="module" src="master-dashboard/js/dashboard.js"></script>
+  </body>
+</html>
